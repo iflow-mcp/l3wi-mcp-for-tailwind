@@ -1,5 +1,5 @@
 {
-  "name": "mcp-for-tailwind",
+  "name": "@iflow-mcp/l3wi-mcp-for-tailwind",
   "version": "0.2.0",
   "description": "MCP (Model Context Protocol) server for Tailwind Plus UI components - enables LLM-assisted development with licensed components",
   "type": "module",
@@ -19,7 +19,7 @@
     "node": ">=18.0.0"
   },
   "bin": {
-    "mcp-for-tailwind": "./build/index.js"
+    "iflow-mcp-l3wi-mcp-for-tailwind": "./build/index.js"
   },
   "main": "./build/index.js",
   "exports": {
@@ -31,13 +31,15 @@
     "README.md"
   ],
   "scripts": {
-    "build": "bun build src/index.ts --outdir=build --target=node --packages=external && node -e \"const fs=require('fs');const f='build/index.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!')){fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c)}\"",
-    "start": "bun run src/index.ts",
-    "dev": "bun --watch run src/index.ts",
-    "prepublishOnly": "bun run build"
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node18 --format=esm --outfile=build/index.js --external:@hono/* --external:@modelcontextprotocol/sdk --external:hono --external:@puppeteer/browsers --external:puppeteer-core --external:zod && node -e \"const fs=require('fs');const f='build/index.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!')){fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c)}\"",
+    "start": "node build/index.js",
+    "dev": "esbuild src/index.ts --bundle --platform=node --target=node18 --format=esm --outfile=build/index.js --external:@hono/* --external:@modelcontextprotocol/sdk --external:hono --external:@puppeteer/browsers --external:puppeteer-core --external:zod --watch",
+    "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.24.0"
   },
   "peerDependencies": {
     "typescript": "^5"

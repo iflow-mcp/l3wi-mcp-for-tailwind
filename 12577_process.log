@@ -1,0 +1,4 @@
+[2026-02-28 00:27:54] [INFO] 开始分析项目...
+[2026-02-28 00:27:59] [INFO] 项目分析完成: Node.js项目，支持stdio和Streamable-HTTP协议
+[2026-02-28 00:28:16] [INFO] 修改package.json完成，包名: @iflow-mcp/l3wi-mcp-for-tailwind
+[2026-02-28 00:29:18] [INFO] 本地测试成功，获取到8个工具
